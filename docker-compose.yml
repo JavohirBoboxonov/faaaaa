@@ -1,0 +1,31 @@
+version: '3.8'
+
+services:
+  # FastAPI servisi
+  web:
+    build: .
+    container_name: fastapi_app
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./app:/code/app  # Kodni o'zgartirganda konteynerni qayta qurmaslik uchun
+    environment:
+      - DATABASE_URL=postgresql://user:password@db:5432/fastapi_db
+    depends_on:
+      - db
+
+  # Ma'lumotlar bazasi (PostgreSQL)
+  db:
+    image: postgres:15
+    container_name: postgres_db
+    environment:
+      - POSTGRES_USER=related
+      - POSTGRES_PASSWORD=java7834
+      - POSTGRES_DB=fastapi
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:
